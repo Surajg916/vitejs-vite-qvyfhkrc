@@ -6,7 +6,7 @@ type Rank = 'A' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'J' | '
 
 type Card = { rank: Rank; suit: Suit };
 type HistoryEntry = { card: Card; playerIndex: number };
-type Player = { name: string; hand: Card[]; avatar?: string; color?: string; sketch?: string | null };
+type Player = { name: string; hand: Card[]; cardCount?: number; avatar?: string; color?: string; sketch?: string | null };
 type RuleConfig = {
   startingCards: number; twoPenalty: number; stackTwos: boolean; sevenEffect: 'off'|'skip'|'draw2';
   eightEffect: 'off'|'follow'|'wild'|'skip'; tenReverse: boolean; blackJackPenalty: number;
@@ -138,7 +138,7 @@ export default function App() {
   }[]>([]);
   const [joinRoomCode, setJoinRoomCode] = useState('');
 const [joinRoomLoading, setJoinRoomLoading] = useState(false);
-const [roomLoading, setRoomLoading] = useState(false);
+
 const [roomError, setRoomError] = useState('');
   const [aiSpeed, setAiSpeed] = useState<'fast' | 'realistic'>('fast');
   const [aiDifficulty, setAiDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
