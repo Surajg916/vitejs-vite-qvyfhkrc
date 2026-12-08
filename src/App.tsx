@@ -138,7 +138,7 @@ export default function App() {
   }[]>([]);
   const [joinRoomCode, setJoinRoomCode] = useState('');
 const [joinRoomLoading, setJoinRoomLoading] = useState(false);
-const [roomLoading, setRoomLoading] = useState(false);
+const [, setRoomLoading] = useState(false);
 const [roomError, setRoomError] = useState('');
   const [aiSpeed, setAiSpeed] = useState<'fast' | 'realistic'>('fast');
   const [aiDifficulty, setAiDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
