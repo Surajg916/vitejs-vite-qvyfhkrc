@@ -1188,16 +1188,7 @@ if (needsJackSuit) {
     if (newPickupTwo > 0 && card.rank !== '2') newPickupTwo = 0;
     if (newBJ > 0 && isRedJack(card) && (rules.redJackEffect === 'cancel' || rules.redJackEffect === 'both')) newBJ = 0;
 
-    if (newPlayers[turn].hand.length === 1) {
-      // AI usually remembers LAST CARD. Easy forgets occasionally; Medium only very rarely; Hard never forgets.
-      const forgetChance = aiDifficulty === 'easy' ? 0.20 : aiDifficulty === 'medium' ? 0.03 : 0;
-      const forgotToCall = Math.random() < forgetChance;
-      setLastCardCalled(forgotToCall ? null : turn);
-      if (!forgotToCall) newMessage += ' 📢 LAST CARD!';
-      else newMessage += ' (forgot to call LAST CARD)';
-    } else if (newPlayers[turn].hand.length !== 0) {
-      setLastCardCalled(null);
-    }
+    setLastCardCalled(null);
 
     if (newPlayers[turn].hand.length === 0) {
       // A final trick card is not a win attempt: draw one card only, then pass the turn.
