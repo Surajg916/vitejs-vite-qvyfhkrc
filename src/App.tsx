@@ -1144,7 +1144,7 @@ if (needsJackSuit) {
 
     const card = chosen.card;
     newPlayers[turn].hand.splice(chosen.index, 1);
-    const newPile = [...pile, card];
+    let newPile = [...pile, card];
     setPlayedHistory((history) => [...history, { card, playerIndex: turn }]);
 
     let newPickupTwo = pickupTwo;
@@ -1216,9 +1216,15 @@ if (needsJackSuit) {
         return;
       }
       if (lastCardCalled !== turn && aiDifficulty !== 'hard') {
-        if (rules.lastCardPenalty === -1) newPlayers[turn].hand = [...pile]; else if (rules.lastCardPenalty > 0) { const penaltyDraw = drawCards(newPlayers, newDeck, turn, rules.lastCardPenalty); newDeck = penaltyDraw.deck; }
+        if (rules.lastCardPenalty === -1) {
+          newPlayers[turn].hand = [...pile];
+        } else if (rules.lastCardPenalty > 0) {
+          const penaltyDraw = drawCards(newPlayers, newDeck, turn, rules.lastCardPenalty);
+          newDeck = penaltyDraw.deck;
+          pile = penaltyDraw.pile;
+        }
         setPlayers(newPlayers);
-        setPile([card]);
+        setPile(newPile);
         setDeck(newDeck);
         setPickupTwo(0);
         setBlackJackPenalty(0);
@@ -1965,8 +1971,7 @@ if (needsJackSuit) {
                                   <button onClick={() => setHistoryModalOpen(true)} style={{ display: 'block', flex:'1 1 0', margin: 0, width: 'auto', minWidth:0, minHeight: tableStyle === 'messy' ? 230 : 210, position: 'relative', border: '10px solid #5b341b', borderRadius: '50%', background: feltColor, cursor: 'pointer', overflow: 'hidden', boxShadow: 'inset 0 0 0 5px rgba(255,255,255,.12), inset 0 0 35px rgba(0,0,0,.45), 0 12px 25px rgba(0,0,0,.45)', outline: '3px solid #b88950' }}>
                                   {tableStyle === 'messy' ? (
                                     <div style={{ position: 'relative', width: 250, height: 175, margin: '25px auto 35px' }}>
-                                      {playedHistory.slice(-12).map((entry, i, arr) => {
-                                        const card = entry.card;
+                                      {pile.slice(-1).map((card, i, arr) => {
                                         const isTop = i === arr.length - 1;
                                         const spread = i - (arr.length - 1);
                                         const x = isTop ? 0 : (((i * 13) % 7) - 3) * 4 + spread * 1.5;
@@ -1984,8 +1989,7 @@ if (needsJackSuit) {
                                     </div>
                                   ) : (
                                     <div style={{ position: 'relative', width: 250, height: 175, margin: '25px auto 35px' }}>
-                                      {playedHistory.slice(-6).map((entry, i, arr) => {
-                                        const card = entry.card;
+                                      {pile.slice(-1).map((card, i, arr) => {
                                         const isTop = i === arr.length - 1;
                                         return (
                                           <div key={`${card.rank}${card.suit}-neat-${i}`} style={{ position: 'absolute', left: '50%', top: `calc(50% + ${((arr.length - 1 - i) * -5)}px)`, transform: `translate(-50%, -50%) ${isTop ? '' : 'rotate(0deg)'}`, zIndex: i + 1, marginLeft: `${(arr.length - 1 - i) * -4}px` }}>
